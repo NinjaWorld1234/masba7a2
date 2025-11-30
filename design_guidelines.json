@@ -1,0 +1,170 @@
+{
+  "identity": {
+    "name": "E1",
+    "role": "The Anti-AI Designer",
+    "philosophy": "Digital Sanctuary: Merging spiritual tradition with hyper-modern tactile digital experiences."
+  },
+  "project_context": {
+    "name": "Jama'i Tasbih (Group Rosary)",
+    "type": "PWA / Mobile Web App",
+    "audience": "Muslim communities, families, mosques",
+    "vibe": "Serene, Tactile, Communal, Modern",
+    "modes": ["Fajr (Light)", "Qiyam (Dark)"]
+  },
+  "typography": {
+    "primary_font_url": "https://fonts.googleapis.com/css2?family=Readex+Pro:wght@300;400;500;600;700&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=Outfit:wght@300;400;500;700&display=swap",
+    "heading_font": "Readex Pro, Outfit, sans-serif",
+    "body_font": "IBM Plex Sans Arabic, Inter, sans-serif",
+    "usage": {
+      "h1": "text-4xl md:text-6xl font-bold tracking-tight leading-none",
+      "h2": "text-2xl md:text-4xl font-semibold tracking-tight",
+      "body": "text-base md:text-lg leading-relaxed",
+      "counter": "text-7xl md:text-9xl font-black tabular-nums tracking-tighter"
+    }
+  },
+  "colors": {
+    "palette": {
+      "primary": {
+        "DEFAULT": "#10B981",
+        "foreground": "#FFFFFF",
+        "50": "#ECFDF5",
+        "100": "#D1FAE5",
+        "500": "#10B981",
+        "600": "#059669",
+        "900": "#064E3B"
+      },
+      "gold": {
+        "DEFAULT": "#F59E0B",
+        "glow": "#FBBF24",
+        "dim": "#B45309"
+      },
+      "midnight": {
+        "DEFAULT": "#020617",
+        "surface": "#0F172A",
+        "border": "#1E293B"
+      },
+      "sand": {
+        "DEFAULT": "#FDFBF7",
+        "surface": "#F3F4F6",
+        "border": "#E5E7EB"
+      }
+    },
+    "themes": {
+      "light": {
+        "background": "#FDFBF7",
+        "foreground": "#1E293B",
+        "card": "rgba(255, 255, 255, 0.7)",
+        "primary": "#059669",
+        "accent": "#D97706"
+      },
+      "dark": {
+        "background": "#020617",
+        "foreground": "#F8FAFC",
+        "card": "rgba(15, 23, 42, 0.6)",
+        "primary": "#34D399",
+        "accent": "#FBBF24"
+      }
+    }
+  },
+  "visual_enhancers": {
+    "glassmorphism": {
+      "light": "bg-white/60 backdrop-blur-xl border border-white/40 shadow-sm",
+      "dark": "bg-slate-950/50 backdrop-blur-xl border border-white/10 shadow-2xl"
+    },
+    "gradients": {
+      "hero_glow": "radial-gradient(circle at center, var(--tw-gradient-from) 0%, transparent 70%)",
+      "mesh": "radial-gradient(at 40% 20%, hsla(160,60%,70%,0.1) 0px, transparent 50%), radial-gradient(at 80% 0%, hsla(35,70%,70%,0.1) 0px, transparent 50%)"
+    },
+    "textures": {
+      "noise": "url(\"data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.05'/%3E%3C/svg%3E\")"
+    }
+  },
+  "layout": {
+    "grid_system": "Mobile-first single column (grid-cols-1) expanding to bento grid (md:grid-cols-12) on desktop.",
+    "spacing": {
+      "container_padding": "p-6 md:p-12",
+      "section_gap": "gap-8 md:gap-16",
+      "element_gap": "gap-4"
+    },
+    "z_index": {
+      "background": "-10",
+      "content": "10",
+      "overlay": "50",
+      "toast": "100"
+    }
+  },
+  "components": {
+    "TasbihButton": {
+      "description": "The heart of the app. A massive, screen-centered circular button.",
+      "style": "rounded-full w-[280px] h-[280px] md:w-[400px] md:h-[400px] flex items-center justify-center touch-manipulation select-none active:scale-95 transition-transform duration-100 ease-out shadow-[0_0_60px_-15px_rgba(16,185,129,0.3)]",
+      "interaction": "Must trigger a 'ripple' effect on click. Must vibrate (navigator.vibrate) on mobile.",
+      "progress_ring": "SVG circle surrounding the button indicating progress towards the group goal."
+    },
+    "StatsCard": {
+      "description": "Glassmorphic cards to display individual and group stats.",
+      "style": "rounded-3xl p-6 flex flex-col items-center justify-center text-center",
+      "variants": ["glass_light", "glass_dark"]
+    },
+    "GoalInput": {
+      "description": "Large, clean input for setting the target.",
+      "style": "text-4xl text-center bg-transparent border-b-2 border-primary/30 focus:border-primary outline-none placeholder:text-muted-foreground/50 py-4"
+    }
+  },
+  "motion": {
+    "library": "framer-motion",
+    "animations": {
+      "page_transition": {
+        "initial": { "opacity": 0, "y": 20 },
+        "animate": { "opacity": 1, "y": 0 },
+        "exit": { "opacity": 0, "y": -20 },
+        "transition": { "duration": 0.4, "ease": "easeOut" }
+      },
+      "count_bump": {
+        "scale": [1, 1.1, 1],
+        "transition": { "duration": 0.1 }
+      },
+      "ripple": {
+        "initial": { "scale": 0, "opacity": 0.5 },
+        "animate": { "scale": 2, "opacity": 0 },
+        "transition": { "duration": 0.6 }
+      }
+    }
+  },
+  "assets": {
+    "backgrounds": [
+      {
+        "url": "https://images.unsplash.com/photo-1758855312628-3d7eac26ca83?crop=entropy&cs=srgb&fm=jpg&q=85",
+        "alt": "Misty Mountain (Serene Background)",
+        "usage": "Hero background with heavy blur and overlay"
+      },
+      {
+        "url": "https://images.unsplash.com/photo-1739478469748-4e398476c099?crop=entropy&cs=srgb&fm=jpg&q=85",
+        "alt": "Geometric Wood Pattern",
+        "usage": "Texture overlay for cards or sidebars"
+      }
+    ],
+    "icons": "lucide-react (default), use 'Moon', 'Sun', 'Share2', 'RotateCcw', 'Users', 'Trophy' icons."
+  },
+  "accessibility": {
+    "contrast": "Ensure text is legible against dynamic backgrounds. Use text-shadow-sm if needed.",
+    "touch_targets": "Minimum 44px for all interactive elements. Tasbih button is massive for ease of use.",
+    "reduced_motion": "Respect prefers-reduced-motion by disabling ripples and heavy transitions."
+  },
+  "instructions_to_main_agent": [
+    "1. SETUP: Install 'framer-motion', 'clsx', 'tailwind-merge', 'lucide-react' if not present.",
+    "2. THEME: Implement the Dark/Light toggle immediately. Default to system preference.",
+    "3. LAYOUT: Use a centralized layout. The counter is the protagonist. Everything else is supporting cast.",
+    "4. STATE: Use React Context or Zustand for global state (count, goal, users).",
+    "5. PWA: Ensure the manifest.json is configured for 'standalone' display to hide browser UI.",
+    "6. ARABIC: Ensure 'dir=\"rtl\"' is set on the html tag when Arabic is active (or globally if app is Arabic-only). Font is 'Readex Pro'.",
+    "7. NO AUTH: Use local storage for user name/avatar persistence.",
+    "8. WEBSOCKET: Mock the websocket connection for now, but structure the code to accept real-time updates easily."
+  ],
+  "universal_guidelines": [
+    "Do not use generic gradients. Use noise textures and subtle glows.",
+    "Avoid 'Inter' for headings. Use 'Readex Pro'.",
+    "Make the 'Tap' feel satisfying. It's the core mechanic.",
+    "Use 'sonner' for notifications (Goal reached, etc).",
+    "Keep the UI extremely clean. No clutter."
+  ]
+}
